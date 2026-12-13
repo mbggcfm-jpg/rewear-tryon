@@ -1,0 +1,12 @@
+# Render free web service — live mode (real Clothsy API).
+# Connect the GitHub repo in Render, set CLOTHSY_API_KEY in the dashboard.
+services:
+  - type: web
+    name: rewear
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: "node server/index.js"
+    envVars:
+      - key: CLOTHSY_API_KEY
+        sync: false

@@ -1,0 +1,1 @@
+{"description":"ReWear — AI try-on for secondhand fashion. HackTheFashion Global'26 entry. Node.js built-ins only, no npm dependencies.","license":"MIT","main":"index.js","name":"rewear","scripts":{"start":"node index.js"},"version":"1.0.0"}

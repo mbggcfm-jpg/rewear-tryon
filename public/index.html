@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReWear — 二手衣服，先试再买</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="/">ReWear<span class="logo-dot">.</span></a>
+    <p class="tagline">二手衣服，先试再买</p>
+    <div class="top-right">
+      <span id="modeBadge" class="mode-badge">…</span>
+      <span class="impact-chip" title="买二手代替买新，省下的碳排放">🌱 已省 <b id="impactTotal">0</b> kg CO₂</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>看上的二手衣服，<br>先穿上身再决定。</h1>
+    <p class="hero-sub">二手衣服最大的问题是不能试穿、基本不能退。ReWear 用 AI 试穿让你在付款前就看到自己穿上这件衣服的样子，合身再买，不合身就换一件——少退货，也少浪费。</p>
+    <div class="hero-steps">
+      <div class="step"><span class="step-n">1</span><b>上传你的照片</b><span>一次上传，全站通用</span></div>
+      <div class="step"><span class="step-n">2</span><b>挑一件二手衣服</b><span>点“试穿”就行</span></div>
+      <div class="step"><span class="step-n">3</span><b>看合不合身</b><span>前后对比，搭一身也行</span></div>
+    </div>
+    <p id="modeNote" class="mode-note"></p>
+  </section>
+
+  <section class="photo-section" id="photoSection">
+    <h2>你的照片</h2>
+    <div class="photo-box">
+      <div class="photo-preview">
+        <img id="personPreview" src="/assets/rewear-model.jpg" alt="你的照片（模特样张）">
+        <span id="personLabel" class="photo-label">模特样张</span>
+      </div>
+      <div class="photo-actions">
+        <label class="btn btn-primary" for="photoInput">📷 上传我的照片</label>
+        <input type="file" id="photoInput" accept="image/jpeg,image/png" hidden>
+        <button class="btn btn-ghost" id="useSampleBtn" type="button">使用模特样张</button>
+        <p class="fine-print">只对自愿成年人照片试穿。上传即表示照片本人同意用于试穿，照片只发给试穿服务生成图片，不作他用。不上传未成年人照片。</p>
+        <label class="consent"><input type="checkbox" id="consentBox" checked> 我确认照片里是成年人本人，且已同意用于试穿</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog-section">
+    <div class="section-head">
+      <h2>今日二手上架</h2>
+      <div class="filters" id="filters">
+        <button data-filter="all" class="filter active" type="button">全部</button>
+        <button data-filter="top" class="filter" type="button">上衣</button>
+        <button data-filter="bottom" class="filter" type="button">下装</button>
+        <button data-filter="dress" class="filter" type="button">连衣裙</button>
+        <button data-filter="outerwear" class="filter" type="button">外套</button>
+      </div>
+    </div>
+    <div id="garmentGrid" class="grid"></div>
+  </section>
+
+  <section class="look-section">
+    <h2>搭一身 · 今日推荐</h2>
+    <div class="look-card">
+      <div class="look-images">
+        <img src="/assets/garment-knit-sweater.jpg" alt="奶油色粗针织毛衣">
+        <span class="look-plus">+</span>
+        <img src="/assets/garment-pleated-skirt.jpg" alt="藏青百褶中长裙">
+        <span class="look-eq">=</span>
+        <img src="/assets/demo-combo-sweater-skirt.jpg" alt="搭配效果">
+      </div>
+      <div class="look-info">
+        <b>奶油针织 × 藏青百褶</b>
+        <span>毛衣 ¥99 + 半裙 ¥69 = <b>¥168</b>（两件新品要 ¥818）</span>
+        <span>两件一起省 <b>20.2 kg CO₂</b> · 约等于少开车 84 公里</span>
+        <button class="btn btn-primary" id="tryLookBtn" type="button">一键试穿这一身</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="result-section" id="resultSection" hidden>
+    <h2>试穿结果 <span class="ai-tag">AI 生成</span></h2>
+    <div class="result-box">
+      <div class="compare" id="compareBox">
+        <img id="resultBefore" src="/assets/rewear-model.jpg" alt="试穿前">
+        <img id="resultAfter" src="" alt="试穿后">
+        <div class="compare-handle" id="compareHandle"><span>◂ 拖动对比 ▸</span></div>
+      </div>
+      <div class="result-info">
+        <h3 id="resultTitle">—</h3>
+        <p id="resultMeta">—</p>
+        <p id="resultFit" class="fit-note">—</p>
+        <p id="resultLatency" class="latency">—</p>
+        <p id="resultImpact" class="impact-line">—</p>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="buyBtn" type="button">合身，买下它</button>
+          <button class="btn btn-ghost" id="saveBtn" type="button">♡ 收藏造型</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button">分享</button>
+        </div>
+        <p class="fine-print">试穿图由 AI 生成，仅供参考尺码与搭配，实物以卖家实拍为准。</p>
+      </div>
+    </div>
+    <div id="progressBox" class="progress" hidden>
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <p id="progressText">正在试穿…</p>
+      <p id="progressTime" class="latency">已用 0.0 秒</p>
+    </div>
+  </section>
+
+  <section class="why-section">
+    <h2>为什么二手需要试穿</h2>
+    <div class="why-grid">
+      <div class="why-card"><b>退货少一半</b><span>网上买衣服退货率常在 30% 以上，二手基本不能退。先试再买，买错的概率直接降下来。</span></div>
+      <div class="why-card"><b>旧衣服也值得被认真对待</b><span>每件二手都有实拍和成色说明，试穿让你像在店里一样挑衣服，而不是赌运气。</span></div>
+      <div class="why-card"><b>环保算得清</b><span>买一件二手代替买新，平均省 10 kg 以上 CO₂。你的每一单都记在账上。</span></div>
+    </div>
+    <p class="fine-print">ReWear 由 Clothsy AI 试穿 API 驱动。试穿结果图片自带 AI 生成标识。本站只对成年人照片提供试穿。</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>ReWear · HackTheFashion Global'26 参赛作品 · 赛道：Fashion for Everyone</span>
+    <span>Powered by Clothsy AI try-on API</span>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
