@@ -37,6 +37,7 @@ async function init() {
   }
 
   garments = await fetch('data/garments.json').then((r) => r.json());
+  garments.forEach((g) => { g.image = (window.ASSETS && window.ASSETS[g.image]) || g.image; g.demoResult = (window.ASSETS && window.ASSETS[g.demoResult]) || g.demoResult; });
   renderGrid('all');
   renderImpact();
 
@@ -120,7 +121,7 @@ function onPhotoPicked(e) {
 function useSamplePhoto() {
   personPhotoDataUrl = null;
   personPhotoLabel = '模特样张';
-  $('#personPreview').src = 'assets/rewear-model.jpg';
+  $('#personPreview').src = (window.ASSETS && window.ASSETS['assets/rewear-model.jpg']) || 'assets/rewear-model.jpg';
   $('#personLabel').textContent = '模特样张';
   $('#photoInput').value = '';
 }
@@ -246,7 +247,7 @@ function showResult(data) {
   box.style.display = '';
   $('#resultBefore').src = mode === 'live' && personPhotoDataUrl
     ? personPhotoDataUrl
-    : 'assets/rewear-model.jpg';
+    : ((window.ASSETS && window.ASSETS['assets/rewear-model.jpg']) || 'assets/rewear-model.jpg');
   $('#resultAfter').src = data.resultUrl;
   setCompare(50);
   $('#resultTitle').textContent = garment.name;

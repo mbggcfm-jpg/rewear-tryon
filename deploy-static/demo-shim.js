@@ -9,6 +9,7 @@
   let garmentsCache = null;
   async function garments() {
     if (!garmentsCache) garmentsCache = await realFetch('data/garments.json').then((r) => r.json());
+    garmentsCache.forEach((g) => { if (window.ASSETS && window.ASSETS[g.demoResult]) g.demoResult = window.ASSETS[g.demoResult]; });
     return garmentsCache;
   }
   window.fetch = async function (url, opts = {}) {
@@ -24,7 +25,7 @@
     }
     if (u.endsWith('/api/combo') && (opts.method || 'GET') === 'POST') {
       const id = 'demo-' + Math.random().toString(36).slice(2);
-      jobs.set(id, { result: 'assets/demo-combo-sweater-skirt.jpg', readyAt: Date.now() + 11000 + Math.random() * 5000 });
+      jobs.set(id, { result: (window.ASSETS && window.ASSETS['assets/demo-combo-sweater-skirt.jpg']) || 'assets/demo-combo-sweater-skirt.jpg', readyAt: Date.now() + 11000 + Math.random() * 5000 });
       return json({ id, status: 'pending', mode: 'demo' });
     }
     const m = u.match(/\/api\/tryon\/(.+)$/);
